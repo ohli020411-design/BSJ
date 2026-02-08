@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>삼승대학교병원 | 생명의 가치, 그 이상의 울림</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; scroll-behavior: smooth; }
+        .hero-gradient { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)); }
+        .section-padding { padding-top: 100px; padding-bottom: 100px; }
+        .nav-link.active { color: #1e40af; font-weight: 700; border-bottom: 2px solid #1e40af; }
+        /* 퀵 메뉴 애니메이션 */
+        .quick-menu { transition: all 0.3s ease; }
+        .quick-menu:hover { transform: translateX(-10px); }
+        /* 모달 스타일 */
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800">
+
+    <div class="fixed right-0 top-1/3 z-40 flex flex-col gap-1">
+        <div class="quick-menu bg-blue-900 text-white p-3 rounded-l-lg shadow-xl cursor-pointer flex flex-col items-center w-16" onclick="openModal('reserve')">
+            <span class="text-xs font-bold">간편예약</span>
+        </div>
+        <div class="quick-menu bg-white text-slate-700 p-3 rounded-l-lg shadow-md cursor-pointer border border-slate-200 flex flex-col items-center w-16">
+            <span class="text-xs">오시는길</span>
+        </div>
+        <div class="quick-menu bg-white text-slate-700 p-3 rounded-l-lg shadow-md cursor-pointer border border-slate-200 flex flex-col items-center w-16">
+            <span class="text-xs">증명서발급</span>
+        </div>
+    </div>
+
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <a href="#" class="text-blue-900 font-bold text-xl tracking-tighter text-nowrap">🏥 SAMSEUNG</a>
+            </div>
+            <div id="nav-menu" class="hidden md:flex space-x-8 text-sm font-medium h-full items-center">
+                <a href="#about" class="nav-link px-1 h-full flex items-center transition hover:text-blue-700">병원소개</a>
+                <a href="#guide" class="nav-link px-1 h-full flex items-center transition hover:text-blue-700">진료안내</a>
+                <a href="#doctor" class="nav-link px-1 h-full flex items-center transition hover:text-blue-700">의료진찾기</a>
+                <a href="#reviews" class="nav-link px-1 h-full flex items-center transition hover:text-blue-700">고객참여</a>
+                <a href="#news" class="nav-link px-1 h-full flex items-center transition hover:text-blue-700">공지사항</a>
+            </div>
+            <button class="md:hidden text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <section id="home" class="relative h-[400px] md:h-[500px] flex items-center justify-center overflow-hidden">
+        <img src="https://placehold.co/1920x1080/1e293b/ffffff?text=Samseung+Hospital+Exterior" alt="병원전경" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 hero-gradient"></div>
+        <div class="relative z-10 text-center text-white px-4">
+            <h2 class="text-3xl md:text-5xl font-bold mb-4 tracking-tight italic">"심장의 멈추지 않는 박동을 위해"</h2>
+            <p class="text-lg md:text-xl font-light opacity-90 max-w-2xl mx-auto">삼승병원 흉부외과는 연간 3,000례 이상의 심혈관 수술을 집도합니다.</p>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl font-bold text-slate-900 mb-4">병원소개</h3>
+                <div class="w-12 h-1 bg-blue-700 mx-auto mb-12"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div>
+                    <h4 class="text-2xl font-bold text-blue-900 mb-6 italic">Center for Excellence</h4>
+                    <div class="space-y-4">
+                        <div class="p-5 border-l-4 border-blue-900 bg-slate-50">
+                            <h5 class="font-bold mb-1">심장혈관센터</h5>
+                            <p class="text-xs text-slate-500">24시간 응급수술 시스템 및 하이브리드 수술실 운영</p>
+                        </div>
+                        <div class="p-5 border-l-4 border-slate-300 bg-slate-50 opacity-70">
+                            <h5 class="font-bold mb-1">뇌신경센터</h5>
+                            <p class="text-xs text-slate-500">정밀 진단 장비를 활용한 뇌혈관 질환 특화 진료</p>
+                        </div>
+                        <div class="p-5 border-l-4 border-slate-300 bg-slate-50 opacity-70">
+                            <h5 class="font-bold mb-1">소아심장센터</h5>
+                            <p class="text-xs text-slate-500">선천성 심장 질환의 다학제적 통합 치료 제공</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-blue-900 rounded-3xl p-10 text-white">
+                    <h4 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-yellow-400 rounded-full"></span> 
+                        삼승의 가치 (Our Values)
+                    </h4>
+                    <div class="grid grid-cols-1 gap-6">
+                        <div>
+                            <p class="text-yellow-400 text-xs font-bold uppercase tracking-wider mb-1">Vision</p>
+                            <p class="text-sm leading-relaxed font-light">국내를 넘어 세계 의학의 표준이 되는 최고 난이도 심혈관 수술의 메카.</p>
+                        </div>
+                        <hr class="opacity-20">
+                        <div>
+                            <p class="text-yellow-400 text-xs font-bold uppercase tracking-wider mb-1">Philosophy</p>
+                            <p class="text-sm leading-relaxed font-light">"단 하나의 생명도 포기하지 않는다"는 신념으로 첨단 기술과 인술을 결합합니다.</p>
+                        </div>
+                        <hr class="opacity-20">
+                        <div>
+                            <p class="text-yellow-400 text-xs font-bold uppercase tracking-wider mb-1">Impact</p>
+                            <p class="text-sm leading-relaxed font-light">연간 3,000례 이상의 심혈관 수술 집도, 중증 응급환자 생존율 전국 최상위권 달성.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="guide" class="section-padding bg-slate-50 border-y border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold text-slate-900 mb-12">진료안내</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h4 class="font-bold mb-4">외래 진료</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed italic">평일 09:00 - 17:30<br>토요일 09:00 - 12:00<br>(일요일/공휴일 휴진)</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h4 class="font-bold mb-4">면회 안내</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed italic">평일 18:00 - 20:00<br>주말 10:00 - 12:00<br>(병동별 상이)</p>
+                </div>
+                <div class="bg-red-600 text-white p-8 rounded-2xl shadow-lg">
+                    <h4 class="font-bold mb-4">응급의료센터</h4>
+                    <p class="text-sm font-bold">24시간 365일 운영</p>
+                    <p class="text-[10px] mt-2 opacity-80 underline">심혈관 응급환자 패스트트랙 가동</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctor" class="section-padding bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h3 class="text-3xl font-bold text-slate-900 mb-2">의료진 찾기</h3>
+                    <p class="text-slate-500 text-sm">삼승의 최고 수준 의료진이 여러분의 건강을 지킵니다.</p>
+                </div>
+                <div class="hidden md:block">
+                    <input type="text" placeholder="교수명/진료과 검색" class="border border-slate-300 px-4 py-2 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-900">
+                </div>
+            </div>
+
+            <div class="bg-blue-50 rounded-3xl p-8 mb-12 border border-blue-100 flex flex-col md:flex-row gap-10">
+                <div class="md:w-1/3 aspect-[3/4] bg-white rounded-2xl overflow-hidden shadow-inner">
+                    <img src="1000034748.png" alt="백서진 교수" class="w-full h-full object-cover">
+                </div>
+                <div class="md:w-2/3 flex flex-col justify-center">
+                    <span class="text-blue-700 font-bold text-xs mb-2">🏆 2026 올해의 의료진 (흉부외과)</span>
+                    <h4 class="text-4xl font-extrabold mb-4 italic">백서진 <span class="text-lg font-normal opacity-50 ml-2 italic">Baek Seo-jin</span></h4>
+                    <p class="text-slate-700 mb-6 leading-relaxed">"환자의 심장이 다시 뛰는 순간까지, 의사의 시간은 멈추지 않아야 합니다."</p>
+                    <div class="flex gap-3">
+                        <button onclick="openModal('reserve')" class="bg-blue-900 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg">온라인 예약</button>
+                        <button onclick="openModal('schedule')" class="bg-white border border-slate-200 px-6 py-3 rounded-xl font-bold text-sm">진료 시간표 확인</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white border border-slate-100 p-4 rounded-2xl shadow-sm hover:shadow-md transition text-center">
+                    <div class="aspect-square bg-slate-100 rounded-xl mb-4 overflow-hidden">
+                        <img src="https://placehold.co/400x400/64748b/ffffff?text=Dr.+Jung" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs text-blue-600 font-bold">소아청소년과</p>
+                    <h5 class="font-bold text-slate-800">정하윤 교수</h5>
+                    <p class="text-[10px] text-slate-400 mt-1">소아 심장질환 전문</p>
+                </div>
+                <div class="bg-white border border-slate-100 p-4 rounded-2xl shadow-sm hover:shadow-md transition text-center">
+                    <div class="aspect-square bg-slate-100 rounded-xl mb-4 overflow-hidden">
+                        <img src="https://placehold.co/400x400/64748b/ffffff?text=Dr.+Park" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs text-blue-600 font-bold">응급의학과</p>
+                    <h5 class="font-bold text-slate-800">박도현 교수</h5>
+                    <p class="text-[10px] text-slate-400 mt-1">응급의료센터장</p>
+                </div>
+                <div class="bg-white border border-slate-100 p-4 rounded-2xl shadow-sm hover:shadow-md transition text-center">
+                    <div class="aspect-square bg-slate-100 rounded-xl mb-4 overflow-hidden">
+                        <img src="https://placehold.co/400x400/64748b/ffffff?text=Dr.+Han" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs text-blue-600 font-bold">신경외과</p>
+                    <h5 class="font-bold text-slate-800">한지수 교수</h5>
+                    <p class="text-[10px] text-slate-400 mt-1">뇌혈관 수술 전문</p>
+                </div>
+                <div class="bg-white border border-slate-100 p-4 rounded-2xl shadow-sm hover:shadow-md transition text-center">
+                    <div class="aspect-square bg-slate-100 rounded-xl mb-4 overflow-hidden">
+                        <img src="https://placehold.co/400x400/64748b/ffffff?text=Dr.+Kim" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs text-blue-600 font-bold">심장내과</p>
+                    <h5 class="font-bold text-slate-800">김상철 교수</h5>
+                    <p class="text-[10px] text-slate-400 mt-1">심부전 및 판막질환</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="section-padding bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <h3 class="text-2xl font-bold mb-10 text-center">환자 진료 후기</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 relative">
+                    <div class="absolute -top-4 left-8 bg-blue-900 text-white text-[10px] font-bold px-3 py-1 rounded-full">흉부외과 백서진 교수</div>
+                    <div class="text-yellow-400 text-sm mb-4">★★★★★</div>
+                    <p class="font-bold text-lg mb-3">"차가운 안경 너머의 진심을 보았습니다."</p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        급성 대동맥 박리로 앞이 캄캄했을 때, 백서진 교수님을 만났습니다. 처음엔 너무 무뚝뚝하셔서 걱정도 했지만, 수술 전날 밤늦게까지 제 차트를 꼼꼼히 체크하시던 안경 쓴 교수님의 옆모습을 잊을 수 없습니다. 10시간이 넘는 대수술 끝에 "잘 끝났습니다"라는 그 짧은 한마디가 제게는 생명의 복음 같았습니다. 교수님, 덕분에 다시 숨 쉽니다.
+                    </p>
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-50">
+                        <span class="text-xs font-bold text-slate-800">작성자: 최*호 환자님</span>
+                        <span class="text-[10px] text-slate-400">2026.02.05</span>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 relative">
+                    <div class="absolute -top-4 left-8 bg-blue-900 text-white text-[10px] font-bold px-3 py-1 rounded-full">흉부외과 백서진 교수</div>
+                    <div class="text-yellow-400 text-sm mb-4">★★★★★</div>
+                    <p class="font-bold text-lg mb-3">"실력만큼은 타협이 없는 분입니다."</p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        지방 여러 병원에서 수술이 힘들다는 이야기를 듣고 마지막 희망으로 삼승병원을 찾았습니다. 교수님은 군더더기 없이 딱 필요한 설명만 해주셨고, 그 자신감에 믿음이 갔습니다. 중환자실에 있을 때도 새벽마다 오셔서 상태를 확인해주시는 책임감에 가족 모두가 감동했습니다. 겉은 차가워 보일지 몰라도 실력과 환자를 향한 마음만큼은 누구보다 뜨거운 분입니다.
+                    </p>
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-50">
+                        <span class="text-xs font-bold text-slate-800">작성자: 보호자 이*은님</span>
+                        <span class="text-[10px] text-slate-400">2026.01.28</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="section-padding bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h3 class="font-bold mb-6 flex items-center gap-2">
+                <span class="w-1 h-4 bg-blue-900 rounded"></span> 병원 공지사항
+            </h3>
+            <div class="border-t border-slate-900">
+                <div class="py-4 border-b border-slate-100 flex justify-between items-center text-sm hover:bg-slate-50 cursor-pointer transition">
+                    <p class="font-medium text-slate-700">[학술] 백서진 교수팀, 고난도 대동맥 치환술 성공 (생존율 98%)</p>
+                    <span class="text-xs text-slate-400">2026.02.08</span>
+                </div>
+                <div class="py-4 border-b border-slate-100 flex justify-between items-center text-sm hover:bg-slate-50 cursor-pointer transition">
+                    <p class="font-medium text-slate-700">[공지] 2026년 상반기 심장혈관센터 야간 응급 수술 시스템 강화</p>
+                    <span class="text-xs text-slate-400">2026.02.01</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal-reserve" class="modal flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md p-8 shadow-2xl">
+            <h4 class="text-xl font-bold mb-6 border-b pb-4">온라인 진료 예약</h4>
+            <div class="space-y-4">
+                <div class="text-sm">
+                    <p class="font-bold mb-1">진료과 선택</p>
+                    <select class="w-full border p-2 rounded bg-slate-50">
+                        <option>흉부외과 (백서진)</option>
+                    </select>
+                </div>
+                <div class="text-sm">
+                    <p class="font-bold mb-1">예약 일자</p>
+                    <input type="date" class="w-full border p-2 rounded">
+                </div>
+                <p class="text-[11px] text-red-500 italic">* 당일 예약은 고객센터(1588-33XX)를 통해 가능합니다.</p>
+                <button onclick="closeModal()" class="w-full bg-blue-900 text-white py-3 rounded-xl font-bold mt-4">예약 신청하기</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-schedule" class="modal flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg p-8 shadow-2xl">
+            <h4 class="text-xl font-bold mb-6 border-b pb-4">백서진 교수 진료 시간표</h4>
+            <table class="w-full text-center text-sm">
+                <thead class="bg-slate-50">
+                    <tr><th class="py-2">구분</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th></tr>
+                </thead>
+                <tbody class="divide-y">
+                    <tr><td class="py-3 font-bold">오전</td><td class="text-blue-600 font-bold italic">진료</td><td>-</td><td class="text-blue-600 font-bold italic">진료</td><td>수술</td><td>수술</td></tr>
+                    <tr><td class="py-3 font-bold">오후</td><td>수술</td><td class="text-blue-600 font-bold italic">진료</td><td>-</td><td>연구</td><td class="text-blue-600 font-bold italic">진료</td></tr>
+                </tbody>
+            </table>
+            <p class="text-[10px] mt-6 text-slate-400 italic">* 응급 수술 일정에 따라 예고 없이 휴진될 수 있습니다.</p>
+            <button onclick="closeModal()" class="w-full border border-slate-200 py-3 rounded-xl font-bold mt-6">닫기</button>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-slate-500 py-16 px-4">
+        <div class="max-w-6xl mx-auto text-center md:text-left">
+            <h4 class="text-white font-bold text-xl italic mb-6">SAMSEUNG UNIVERSITY HOSPITAL</h4>
+            <p class="text-[10px] opacity-40">© 2026 Samseung Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 스크롤 연동
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 150)) { current = section.getAttribute('id'); }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) { link.classList.add('active'); }
+            });
+        });
+
+        // 모달 제어
+        function openModal(type) {
+            document.getElementById('modal-' + type).style.display = 'flex';
+        }
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+        }
+        window.onclick = function(event) {
+            if (event.target.className.includes('modal')) { closeModal(); }
+        }
+    </script>
+</body>
+</html>
